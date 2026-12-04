@@ -477,13 +477,10 @@ html:has(.mobile-nav[open]) { overflow: hidden; }
   .monitor-heading { margin-bottom: .75rem; }
   .monitor-main { display: flex; flex-direction: column; padding: .88rem; }
   .monitor-timers {
-    order: 1;
     grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
     margin-top: .05rem;
     margin-bottom: .75rem;
   }
-  .signal-relay { order: 2; }
-  .bond-details { order: 3; }
   .timer-top { align-items: flex-start; }
   .elapsed-value { font-size: 2.08rem; }
   .time-left { font-size: 1.18rem; }

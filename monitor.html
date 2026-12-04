@@ -87,15 +87,10 @@
         <div class="hero-copy">
           <div class="hero-heading">
             <p class="eyebrow"><span class="network-dot" aria-hidden="true"></span>Base Sepolia testnet</p>
-            <h1 id="tagline">Your service’s heartbeat,<br><em>backed by money.</em></h1>
+            <h1 id="tagline">Your service’s heartbeat, <em>backed by money.</em></h1>
           </div>
           <div class="hero-context">
             <p class="hero-description">A service provider locks a bond that pays their customer automatically if the service stops sending a heartbeat.</p>
-            <p class="hero-note">No claim form, no argument, no chasing.</p>
-            <div class="hero-actions">
-              <a class="button primary-button" href="#live-bond"><i class="fa-solid fa-play" aria-hidden="true"></i>Run the demo</a>
-              <a class="button quiet-button" href="./create.html"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a bond</a>
-            </div>
           </div>
         </div>
 
@@ -103,7 +98,7 @@
           <div class="monitor-main">
             <div class="monitor-heading">
               <div class="monitor-title">
-                <span class="monitor-symbol"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
+                <span class="monitor-symbol" aria-hidden="true"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
                 <div>
                   <h2 id="live-bond-heading">Live bond</h2>
                   <p class="monitor-id mono" id="bond-id">SAMPLE-001</p>
@@ -130,24 +125,40 @@
               </div>
               <div class="elapsed">
                 <div class="timer-label">Last heartbeat</div>
-                <div class="elapsed-value"><span id="heartbeat-age">08</span><span class="elapsed-unit">s ago</span></div>
+                <div class="elapsed-value"><span id="heartbeat-age">08</span><span class="elapsed-unit" id="heartbeat-unit">s ago</span></div>
               </div>
             </div>
 
-            <div class="signal-relay" id="signal-relay" data-relay-stage="healthy">
+            <div class="demo-controls">
+              <div class="demo-actions">
+                <button type="button" class="button demo-button" id="stop-heartbeat" aria-describedby="demo-message"><i class="fa-solid fa-pause" aria-hidden="true"></i>Stop the heartbeat</button>
+                <button type="button" class="button demo-button" id="withdraw-bond" hidden><i class="fa-solid fa-wallet" aria-hidden="true"></i>Withdraw sample bond</button>
+                <button type="button" class="button" id="reset-demo" hidden><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Reset demo</button>
+              </div>
+              <div class="demo-copy">
+                <div>
+                  <h3>Demo controls</h3>
+                  <p id="demo-message" role="status">Stop sample pings to simulate a payout.</p>
+                  <a id="view-demo-receipt" href="./receipts.html" hidden>View sample receipt</a>
+                </div>
+              </div>
+            </div>
+
+            <figure class="signal-relay" id="signal-relay" data-relay-stage="healthy" aria-labelledby="relay-heading">
               <div class="relay-heading">
-                <h3><span>Signal</span> relay</h3>
+                <h3 id="relay-heading">Signal relay</h3>
                 <span class="relay-mode-label">Simulation</span>
               </div>
               <div class="relay-scope">
-                <canvas id="signal-trace" aria-hidden="true"></canvas>
+                <div class="relay-trace" aria-hidden="true"><canvas id="signal-trace"></canvas></div>
                 <span class="relay-scope-status">
                   <span class="relay-status-light" aria-hidden="true"></span><span id="relay-status">Receiving pings</span>
                 </span>
               </div>
               <div class="relay-path">
                 <div class="relay-track" aria-hidden="true">
-                  <span class="relay-leg relay-leg--monitor"></span><span class="relay-leg relay-leg--vault"></span>
+                  <span class="relay-leg relay-leg--monitor"><i class="fa-solid fa-arrow-right"></i></span>
+                  <span class="relay-leg relay-leg--vault"><i class="fa-solid fa-arrow-right"></i></span>
                   <span id="relay-packet"></span>
                 </div>
                 <ol class="relay-nodes" aria-label="Heartbeat relay across testnets">
@@ -168,8 +179,8 @@
                   </li>
                 </ol>
               </div>
-              <p class="relay-explanation" id="relay-explanation" role="status">Lasna checks each heartbeat. The vault stays locked.</p>
-            </div>
+              <figcaption class="relay-explanation"><span id="relay-explanation" role="status">Lasna checks each heartbeat. The vault stays locked.</span></figcaption>
+            </figure>
 
             <dl class="bond-details">
               <div><dt>Provider address</dt><dd id="bond-provider">Sample provider</dd></div>
@@ -177,23 +188,14 @@
               <div><dt>Amount locked</dt><dd id="bond-amount" class="mono">0.25 ETH</dd></div>
             </dl>
           </div>
-
-          <div class="demo-controls">
-            <div class="demo-copy">
-              <span class="demo-indicator" aria-hidden="true"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i></span>
-              <div>
-                <h3>Demo controls</h3>
-                <p id="demo-message" role="status">Stop sample pings to simulate a payout.</p>
-                <a id="view-demo-receipt" href="./receipts.html" hidden>View sample receipt</a>
-              </div>
-            </div>
-            <div class="demo-actions">
-              <button type="button" class="button demo-button" id="stop-heartbeat"><i class="fa-solid fa-pause" aria-hidden="true"></i>Stop the heartbeat</button>
-              <button type="button" class="button demo-button" id="withdraw-bond" hidden><i class="fa-solid fa-wallet" aria-hidden="true"></i>Withdraw sample bond</button>
-              <button type="button" class="button" id="reset-demo" hidden><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Reset demo</button>
-            </div>
-          </div>
         </section>
+      </div>
+      <div class="overview-actions">
+        <p class="hero-note">No claim form, no argument, no chasing.</p>
+        <div class="hero-actions">
+          <a class="button primary-button" href="#live-bond"><i class="fa-solid fa-play" aria-hidden="true"></i>Run the demo</a>
+          <a class="button quiet-button" href="./create.html"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a bond</a>
+        </div>
       </div>
 
       <div class="stats card" data-reveal aria-labelledby="stats-heading">

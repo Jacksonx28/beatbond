@@ -312,7 +312,9 @@ function renderSelectedBond(bond, view) {
   const bondStatus = $("bond-status");
   if (bondStatus.dataset.verdict !== view.status) bondStatus.dataset.verdict = view.status;
   setText("bond-status-label", view.status);
-  setText("heartbeat-age", pad(view.age));
+  const hasHeartbeat = view.hasBeat !== false;
+  setText("heartbeat-age", hasHeartbeat ? pad(view.age) : "N/A");
+  $("heartbeat-unit").hidden = !hasHeartbeat;
   setText("time-left", ended ? "Done" : formatClock(view.remaining));
   setText("window-label", `${bond.windowSeconds}s window`);
   setText("bond-provider", bond.provider);
