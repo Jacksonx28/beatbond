@@ -1,0 +1,9 @@
+# BeatBond — Foundry config (per PREP.md: Foundry, solc 0.8.29,
+# reactive-lib-omni via `forge install Reactive-Network/reactive-lib-omni`).
+# Contracts live in contracts/ instead of Foundry's default src/.
+[profile.default]
+src = "contracts"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.29"
+remappings = ["@reactive/=lib/reactive-lib-omni/"]
