@@ -1,101 +1,62 @@
-# BeatBond — site (working copy)
+# BeatBond
 
-Working copy of the BeatBond site as delivered by Codex (deployed at
-https://beatbond-live.vercel.app) plus Muse's fixes, kept in
-`~/workspace/reactive-omni-buildathon/codex-site/`.
+**Your service's heartbeat, backed by money.**
 
-**The GitHub repo does not exist yet.** `Jacksonx28/beatbond` still returns
-404 on the public API (checked 2026-12-04 00:37 and again ~01:00 WAT).
-This copy was fetched from the live Vercel deployment's public pages and
-assets. On Dec 4, create the real repo from this directory and push it; do
-not treat the Vercel deployment as the source of truth.
+A service provider locks a bond in a vault on Base Sepolia. The service sends a heartbeat every few seconds. A Reactive contract on Lasna watches the heartbeat and a timer. If the heartbeat goes silent past the agreed window, the contract fires on its own and the vault pays the customer automatically, in seconds. No claim form, no argument, no one pressing a button.
 
-**Rebased ~01:00 WAT Dec 4:** Codex pushed a second version after the
-00:37 fetch (Manrope font, Font Awesome icons, mobile nav drawer, a new
-Signal relay panel with staged Lasna/Base Sepolia animation, `data-route`
-renamed `home` → `index`). This copy is the second version, with all fixes
-below re-applied on top of it. The first version's files (Geist font,
-`signal.js`/`signal.css`) are gone.
+Built for the Reactive Omni Buildathon on DoraHacks, track: Set It and Forget It.
+
+- Live site: https://beatbond-live.vercel.app
+- Full loop proof: [LOOP_PROOF.md](LOOP_PROOF.md)
+
+## Status: live and proven
+
+The full loop has run end to end on testnet. On 4 Dec 2026, bond BB-001 (0.005 ETH, 120 second heartbeat window) stopped pinging. Lasna detected the breach 3 seconds after the window expired, and the payout landed on Base Sepolia 4 seconds after expiry. The beneficiary received exactly +0.005 ETH. No human touched the payout path.
+
+## The 3 proof hashes (bond BB-001)
+
+1. Last heartbeat (Base Sepolia):
+   `0x9b14cc88cd8416730dca320c1dc27a62b009d62dfa76f20824483cfc4d78e2b6`
+   https://sepolia.basescan.org/tx/0x9b14cc88cd8416730dca320c1dc27a62b009d62dfa76f20824483cfc4d78e2b6
+2. Reactive decision on Lasna (BreachTriggered, 3s after expiry):
+   `0xb373d9861e3c5c3017f79b8347b7ff89685486454731d6c1a383dfdd8195569f`
+   https://lasna.reactscan.net/tx/0xb373d9861e3c5c3017f79b8347b7ff89685486454731d6c1a383dfdd8195569f
+3. Payout callback (Base Sepolia, 4s after expiry):
+   `0x26b7a3174dff0015abf4250043835a25facb2b19942d13831674b14eda2e2e66`
+   https://sepolia.basescan.org/tx/0x26b7a3174dff0015abf4250043835a25facb2b19942d13831674b14eda2e2e66
+
+Full detail, setup transactions, every heartbeat, the balance check and latency table: [LOOP_PROOF.md](LOOP_PROOF.md).
+
+## Contracts
+
+| Contract | Chain | Address |
+|---|---|---|
+| Heartbeat | Base Sepolia (84532) | `0x9Ea0C192b3f97370b89cE8539A255cb25cDfeA76` |
+| BeatBondReactive | Reactive Lasna (5318007) | `0x9Ea0C192b3f97370b89cE8539A255cb25cDfeA76` |
+| BondVault | Base Sepolia (84532) | `0xB2949354Bbb6e09C68935CeB3709d013016a7A05` |
+
+Sources are in `contracts/` (BondVault.sol, Heartbeat.sol, BeatBondReactive.sol), built with Foundry against the Reactive omni library in `lib/`.
+
+## How it works
+
+1. The provider creates a bond in BondVault: beneficiary, heartbeat window, bond period, and the ETH locked.
+2. The bond is registered with BeatBondReactive on Lasna, and the service starts pinging the Heartbeat contract on Base Sepolia.
+3. BeatBondReactive subscribes to the heartbeat events and to a Lasna cron timer. Each tick, it checks the last ping against the window.
+4. If the window expires with no ping, it emits BreachTriggered and requests a callback. The callback proxy delivers `payBreach` to BondVault, which pays the beneficiary the full bond amount and emits a PayoutReceipt.
+5. The site reads the chain directly: live bond state, heartbeat age, and a receipts page listing every finished bond with its proof hashes.
+
+## The site
+
+Static pages at the repo root, deployed at https://beatbond-live.vercel.app:
+
+- `index.html` — the story plus the live bond panel
+- `monitor.html` — watch one bond: heartbeat age, countdown, signal trace
+- `create.html` — create a bond (wallet on Base Sepolia)
+- `receipts.html` — finished bonds with their proof hashes
+- `protocol.html` — how it works, contracts, addresses
 
 ## Lineage
 
-BeatBond builds on DownProof (Telegraph Season II, submitted 30 Nov 2026):
-same watch / verify / act model, moved onchain so the payout is automatic.
-All Reactive contracts here are new work for the Reactive Omni Buildathon.
-This lineage note lives here and in the DoraHacks submission description
-only. It is deliberately NOT on the public site: the site footer carries no
-DownProof mention and no hackathon branding, per Jackson's decision
-(2026-12-04 00:31 WAT).
+BeatBond builds on the same watch, verify, act model as DownProof (Telegraph Season II): DownProof proves what happened, BeatBond pays when it happens. All Reactive contracts here are new work for this buildathon.
 
-## What Codex delivered
-
-Five pages (Overview, Monitor, Create bond, Receipts, Protocol) with a
-working sample/demo simulation: live bond panel with pulsing heartbeat,
-seconds since last beat, breach countdown, stop-the-heartbeat demo control,
-create-bond form, receipts with a 3-step proof (heartbeat event, Reactive
-transaction, payout callback), how-it-works, full OG/Twitter tags, wallet
-connect with Base Sepolia switching, a Signal relay panel that animates
-the heartbeat → Lasna check → vault payout path, and a config scaffold.
-The demo is honest and clearly labelled as sample data everywhere.
-
-## What Muse fixed / added (night of Dec 3-4)
-
-- Footer: removed the "Builds on DownProof" line and the "Reactive Omni
-  Buildathon · Set It and Forget It" line from all five pages.
-- `lib/config.js`: pasted the real compiled ABIs (BondVault, Heartbeat,
-  BeatBondReactive from `beatbond/out/`), added the Heartbeat contract
-  entry, and added the `live` flag. Addresses are still `null` until the
-  Dec 4 deployment. No fake addresses anywhere.
-- `lib/chain.js` (new): dependency-free JSON-RPC client for Base Sepolia
-  and Lasna. Function selectors and event topics computed from the compiled
-  ABIs with `cast keccak`. Reads bonds and event logs; sends transactions
-  through the connected wallet only.
-- `lib/live.js` (new): live-mode data layer. Reads real bonds and receipts
-  from chain and shapes them into the same records the demo uses, so the
-  monitor, create form and receipts list work unchanged. Receipts carry the
-  real 3-hash proof where the chain has it. Includes `createLiveBond`,
-  `withdrawLiveBond`, `startLiveHeartbeat` and `pingLiveBond`.
-- `app.js`: live mode wiring. When all three addresses are set, the site
-  reads bonds/receipts from chain (5s refresh), the create form sends a
-  real `createBond` transaction, the monitor shows chain time and the last
-  onchain heartbeat, and the demo controls are replaced by a real "Send
-  heartbeat" ping button and a real withdraw. Sample receipts are never
-  shown as real transactions. With addresses unset, the sample demo runs
-  exactly as Codex shipped it.
-- `styles.css`: smallest meta labels on phones lifted to 14px minimum.
-- `og:url` on each subpage now matches its own canonical URL.
-
-## Deploy order (Dec 4, Jackson signs in Rabby)
-
-1. Heartbeat → 2. BeatBondReactive (Lasna) → 3. BondVault (Base Sepolia)
-   → 4. `setCallback` on the Reactive contract → 5. fund the Reactive
-   contract with lREACT (via the Sepolia ETH faucet swap, generously;
-   underfunded contracts accrue debt and the loop suspends).
-2. Create the GitHub repo `Jacksonx28/beatbond` from this directory and
-   push. Point Vercel at it (the `beatbond-seven` deployment is Codex's
-   throwaway; the real site should deploy from the repo).
-3. Paste the three deployed addresses into `lib/config.js` (vault,
-   heartbeat, reactive). Set `logsFromBlock` to the deployment block to
-   speed up receipt reads.
-4. Run the live loop: create a bond from wallet 0x3622…35F0, register the
-   pinger, ping, stop the pinger, watch the Lasna cron fire and the payout
-   land. Capture the three hashes (origin heartbeat tx, Lasna reactive tx,
-   Base Sepolia callback tx) from Reactscan.
-5. Film the demo (under 3 min), then submit on DoraHacks linking build
-   52720, track Set It and Forget It, with the lineage note in the
-   description.
-
-## Test locally
-
-```sh
-cd ~/workspace/reactive-omni-buildathon/codex-site
-python3 -m http.server 8137
-# open http://localhost:8137/ — sample mode until addresses are set
-```
-
-## Still open
-
-- Repo creation + push (Jackson/Codex).
-- Contract deployment + addresses in config (Jackson signs).
-- First live loop + demo video + DoraHacks submission (Dec 4).
-- Trademark / other-TLD check for BeatBond (accepted caveat at pick time).
+Testnet only: Base Sepolia plus Reactive Lasna. No real funds are involved.
