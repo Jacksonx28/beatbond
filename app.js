@@ -309,6 +309,8 @@ function renderSelectedBond(bond, view) {
   refreshTrace(view, bond.id);
 
   setText("bond-id", bond.id);
+  const bondStatus = $("bond-status");
+  if (bondStatus.dataset.verdict !== view.status) bondStatus.dataset.verdict = view.status;
   setText("bond-status-label", view.status);
   setText("heartbeat-age", pad(view.age));
   setText("time-left", ended ? "Done" : formatClock(view.remaining));
