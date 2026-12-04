@@ -75,7 +75,13 @@ async function refreshLive() {
 }
 
 function liveMessage(bond, view) {
-  if (view.status === "BREACHED") return `Payout of ${amountParts(bond.amount).join(" ")} sent to the customer. See the receipt below.`;
+  if (view.status === "BREACHED") {
+    // The vault zeroes the bond amount when it pays out, so the paid
+    // amount lives on the payout receipt, not on the bond record.
+    const receipt = liveReceiptsCache.find((record) => record.id === bond.id && record.verdict === "PAID OUT");
+    const paid = receipt ? receipt.amount : bond.amount;
+    return `Payout of ${amountParts(paid).join(" ")} sent to the customer. See the receipt below.`;
+  }
   if (view.status === "COMPLETED") return "Bond period ended unbreached. The provider withdrew the bond. SLA MET receipt recorded.";
   if (view.withdrawable) return "Bond period ended. Withdraw to return the bond and record an SLA MET receipt.";
   if (!view.hasBeat) return "No heartbeat yet. The provider registers as pinger and sends the first ping.";
@@ -293,6 +299,11 @@ function renderReceipts(openId) {
 }
 
 function renderStats(activeCount, total) {
+  const statsLabel = document.getElementById("stats-label");
+  if (statsLabel) {
+    const label = liveMode ? (liveLoaded ? "Live · Base Sepolia" : "Reading live data…") : "Sample data";
+    if (statsLabel.textContent !== label) statsLabel.textContent = label;
+  }
   setText("active-count", activeCount);
   const totalField = $("total-bonded");
   const [value, unit] = amountParts(total);
