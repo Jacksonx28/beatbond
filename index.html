@@ -34,10 +34,12 @@
       document.documentElement.dataset.theme = localStorage.getItem("beatbond-theme") === "dark" ? "dark" : "light";
     } catch {}
   </script>
+  <script src="./lib/palette-preview.js"></script>
   <link rel="stylesheet" href="./assets/icons.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./lib/relay.css">
   <link rel="stylesheet" href="./lib/appearance.css">
+  <link rel="stylesheet" href="./lib/palette-preview.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body data-route="index">
@@ -93,6 +95,17 @@
             <div class="hero-actions">
               <a class="button primary-button" href="#live-bond"><i class="fa-solid fa-play" aria-hidden="true"></i>Run the demo</a>
               <a class="button quiet-button" href="./create.html"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a bond</a>
+            </div>
+            <div class="palette-preview">
+              <label for="preview-palette">Preview palette</label>
+              <div class="select-shell">
+                <select id="preview-palette">
+                  <option value="original">Current green</option>
+                  <option value="cool-slate">Cool slate</option>
+                  <option value="warm-paper">Warm paper</option>
+                </select>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+              </div>
             </div>
           </div>
         </div>

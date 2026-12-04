@@ -126,6 +126,8 @@ function renderTheme() {
   refreshTrace();
 }
 
+document.addEventListener("palettechange", renderTheme);
+
 function toggleTheme() {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try {
