@@ -52,17 +52,18 @@
 .theme-button { border-color: var(--glass-rim); }
 
 .overview { padding-top: clamp(1.1rem, 3.6vw, 3.25rem); }
-.hero { grid-template-columns: minmax(0, 1fr); gap: clamp(1.05rem, 2.6vw, 2.1rem); }
-
-.hero-copy {
-  display: grid;
+.hero {
   grid-template-columns: minmax(0, 1.85fr) minmax(15rem, 1fr);
-  align-items: end;
-  gap: .7rem clamp(1.5rem, 5vw, 5rem);
-  padding: 0;
+  grid-template-areas: "heading context" "monitor monitor";
+  gap: clamp(1.05rem, 2.6vw, 2.1rem) clamp(1.5rem, 5vw, 5rem);
 }
 
+.hero-copy { display: contents; }
 .hero-heading, .hero-context { min-width: 0; }
+.hero-heading { grid-area: heading; }
+.hero-context { grid-area: context; align-self: end; }
+.hero > .monitor { grid-area: monitor; }
+[data-route="monitor"] .hero { grid-template-areas: "monitor"; }
 
 .hero-copy .eyebrow {
   gap: .55rem;
@@ -192,12 +193,15 @@
 @media (min-width: 1020px) {
   .monitor-main {
     grid-template-columns: minmax(9.8rem, 1fr) minmax(17rem, 1.55fr) minmax(11.5rem, 1fr);
+    grid-template-areas: "heading timers controls" "relay relay relay" "details details details";
     align-items: start;
     gap: 1.3rem clamp(1.25rem, 2.8vw, 2.7rem);
   }
-  .monitor-heading { flex-wrap: wrap; align-content: start; gap: .55rem; padding: 0; border: 0; }
-  .monitor .signal-relay, .bond-details { grid-column: 1 / -1; }
-  .demo-controls { align-items: stretch; }
+  .monitor-heading { grid-area: heading; flex-wrap: wrap; align-content: start; gap: .55rem; padding: 0; border: 0; }
+  .monitor .signal-relay { grid-area: relay; }
+  .monitor-timers { grid-area: timers; }
+  .demo-controls { grid-area: controls; }
+  .bond-details { grid-area: details; }
 }
 
 .stats {
@@ -278,23 +282,27 @@
 }
 
 @media (max-width: 880px) {
-  .hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "monitor" "context"; }
   .hero-description { max-width: 48ch; }
 }
 
 @media (max-width: 580px) {
-  .overview { padding-top: .96rem; }
-  .hero { gap: .88rem; }
-  .hero-copy { gap: .55rem; }
+  .overview { padding-top: .86rem; }
+  [data-route="monitor"] .overview { padding-top: .72rem; }
+  [data-route="monitor"] .route-intro p { line-height: 1.38; }
+  .hero { gap: .68rem; }
   #tagline { font-size: clamp(1.69rem, 7.4vw, 2.6rem); }
   .hero-description { line-height: 1.4; }
-  .monitor-main { gap: .78rem; padding: .78rem; }
-  .monitor-heading { gap: .5rem; padding-bottom: .65rem; }
+  .monitor-main { gap: .54rem; padding: .78rem; }
+  .monitor-heading { gap: .5rem; padding-bottom: .53rem; }
   .monitor-title { gap: .52rem; }
   .monitor-symbol { width: 2rem; height: 2rem; }
   .monitor-heading h2 { font-size: 1.04rem; }
+  .monitor-id { line-height: 1.2; }
   .monitor .status-chip { min-height: 1.65rem; padding-inline: .5rem; }
   .monitor-timers { gap: .5rem; }
+  .monitor-timers .countdown-track { margin-top: .37rem; }
+  .window-label { margin-top: .2rem; line-height: 1.25; }
   .elapsed { padding-left: .57rem; }
   .demo-actions .demo-button { flex: 1 1 auto; }
   .demo-controls .button { font-size: .94rem; }

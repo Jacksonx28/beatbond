@@ -109,38 +109,6 @@
               <span class="status-chip" id="bond-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="bond-status-label">ACTIVE</span></span>
             </div>
 
-            <div class="monitor-timers">
-              <div class="breach-timer">
-                <div class="timer-top">
-                  <div class="timer-label">Time to breach</div>
-                  <span id="time-left" class="time-left mono">01:52</span>
-                </div>
-                <div class="countdown-track" id="countdown" role="progressbar" aria-label="Heartbeat window remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="112">
-                  <div id="countdown-fill" class="countdown-fill"></div>
-                </div>
-                <div class="window-label mono" id="window-label">120s window</div>
-              </div>
-              <div class="elapsed">
-                <div class="timer-label">Last heartbeat</div>
-                <div class="elapsed-value"><span id="heartbeat-age">08</span><span class="elapsed-unit" id="heartbeat-unit">s ago</span></div>
-              </div>
-            </div>
-
-            <div class="demo-controls">
-              <div class="demo-actions">
-                <button type="button" class="button demo-button" id="stop-heartbeat" aria-describedby="demo-message"><i class="fa-solid fa-pause" aria-hidden="true"></i>Stop the heartbeat</button>
-                <button type="button" class="button demo-button" id="withdraw-bond" hidden><i class="fa-solid fa-wallet" aria-hidden="true"></i>Withdraw sample bond</button>
-                <button type="button" class="button" id="reset-demo" hidden><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Reset demo</button>
-              </div>
-              <div class="demo-copy">
-                <div>
-                  <h3>Demo controls</h3>
-                  <p id="demo-message" role="status">Stop sample pings to simulate a payout.</p>
-                  <a id="view-demo-receipt" href="./receipts.html" hidden>View sample receipt</a>
-                </div>
-              </div>
-            </div>
-
             <figure class="signal-relay" id="signal-relay" data-relay-stage="healthy" aria-labelledby="relay-heading">
               <div class="relay-heading">
                 <h3 id="relay-heading">Signal relay</h3>
@@ -176,8 +144,40 @@
                   </li>
                 </ol>
               </div>
-              <figcaption class="relay-explanation"><span id="relay-explanation" role="status">Lasna checks each heartbeat. The vault stays locked.</span></figcaption>
+              <figcaption class="relay-explanation"><span id="relay-explanation" role="status">Lasna checks. Vault locked.</span></figcaption>
             </figure>
+
+            <div class="monitor-timers">
+              <div class="breach-timer">
+                <div class="timer-top">
+                  <div class="timer-label">Time to breach</div>
+                  <span id="time-left" class="time-left mono">01:52</span>
+                </div>
+                <div class="countdown-track" id="countdown" role="progressbar" aria-label="Heartbeat window remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="112">
+                  <div id="countdown-fill" class="countdown-fill"></div>
+                </div>
+                <div class="window-label mono" id="window-label">120s window</div>
+              </div>
+              <div class="elapsed">
+                <div class="timer-label">Last heartbeat</div>
+                <div class="elapsed-value"><span id="heartbeat-age">08</span><span class="elapsed-unit" id="heartbeat-unit">s ago</span></div>
+              </div>
+            </div>
+
+            <div class="demo-controls">
+              <div class="demo-actions">
+                <button type="button" class="button demo-button" id="stop-heartbeat" aria-describedby="demo-message"><i class="fa-solid fa-pause" aria-hidden="true"></i>Stop the heartbeat</button>
+                <button type="button" class="button demo-button" id="withdraw-bond" hidden><i class="fa-solid fa-wallet" aria-hidden="true"></i>Withdraw sample bond</button>
+                <button type="button" class="button" id="reset-demo" hidden><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Reset demo</button>
+              </div>
+              <div class="demo-copy">
+                <div>
+                  <h3>Demo controls</h3>
+                  <p id="demo-message" role="status">Stop sample pings to simulate a payout.</p>
+                  <a id="view-demo-receipt" href="./receipts.html" hidden>View sample receipt</a>
+                </div>
+              </div>
+            </div>
 
             <dl class="bond-details">
               <div><dt>Provider address</dt><dd id="bond-provider">Sample provider</dd></div>

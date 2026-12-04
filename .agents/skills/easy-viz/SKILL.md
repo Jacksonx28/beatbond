@@ -151,3 +151,9 @@ Check the figure at its intended reading size:
 Revise until the figure is readable. If visual inspection is unavailable, say so rather than claiming it was checked.
 
 Deliver the figure with a brief caption explaining what it shows and any essential interpretation limits. Keep implementation details out of the caption.
+
+## BeatBond motion references
+
+- Put a short, directional spark on the active handoff. Make the waiting path distinct with a dashed line and explain the outcome in text. Use an event animation when an observed heartbeat arrives or a payout occurs. [Affect UI Handoff Relay](https://www.affectui.com/components/handoff-relay)
+- Keep the current state and essential numbers together on phones. Compact the same visual when space is tight and put secondary detail below it. [Sean Galt’s Dynamic Island study on Inspora](https://www.inspora.design/posts/dynamic-sland)
+- Check that the relay, countdown, and demo button are visible on the initial 320 × 568 phone screen in both themes. Provide equivalent readable states when reduced motion is enabled.
