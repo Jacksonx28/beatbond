@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f8f3">
+  <meta name="theme-color" content="#f7f8f6">
   <title>BeatBond | Receipts &amp; proof</title>
   <meta name="description" content="Every BeatBond payout and SLA verdict, with the heartbeat, Reactive check and payout transactions linked to the explorer.">
   <link rel="canonical" href="https://beatbond-live.vercel.app/receipts.html">
@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="shortcut icon" href="./favicon.ico">
-  <link rel="preload" href="./assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("beatbond-theme") === "dark" ? "dark" : "light";
@@ -82,17 +82,13 @@
     <section class="overview wrap" aria-label="Bond overview">
       <div class="hero">
         <div class="hero-copy">
-          <div class="hero-heading">
-            <p class="eyebrow"><span class="network-dot" aria-hidden="true"></span>Base Sepolia testnet</p>
-            <h1 id="tagline">Your service’s heartbeat,<br><em>backed by money.</em></h1>
-          </div>
-          <div class="hero-context">
-            <p class="hero-description">A service provider locks a bond that pays their customer automatically if the service stops sending a heartbeat.</p>
-            <p class="hero-note">No claim form, no argument, no chasing.</p>
-            <div class="hero-actions">
-              <a class="button primary-button" href="#live-bond"><i class="fa-solid fa-play" aria-hidden="true"></i>Run the demo</a>
-              <a class="button quiet-button" href="./create.html"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a bond</a>
-            </div>
+          <p class="eyebrow"><span class="network-dot" aria-hidden="true"></span>Base Sepolia testnet</p>
+          <h1 id="tagline">Your service’s<br> heartbeat,<br><span>backed by money.</span></h1>
+          <p class="hero-description">A service provider locks a bond that pays their customer automatically if the service stops sending a heartbeat.</p>
+          <p class="hero-note">No claim form, no argument, no chasing.</p>
+          <div class="hero-actions">
+            <a class="button primary-button" href="#live-bond"><i class="fa-solid fa-play" aria-hidden="true"></i>Run the demo</a>
+            <a class="button quiet-button" href="./create.html"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create a bond</a>
           </div>
         </div>
 
@@ -112,23 +108,6 @@
                 </div>
               </div>
               <span class="status-chip" id="bond-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="bond-status-label">ACTIVE</span></span>
-            </div>
-
-            <div class="monitor-timers">
-              <div class="breach-timer">
-                <div class="timer-top">
-                  <div class="timer-label">Time to breach</div>
-                  <span id="time-left" class="time-left mono">01:52</span>
-                </div>
-                <div class="countdown-track" id="countdown" role="progressbar" aria-label="Heartbeat window remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="112">
-                  <div id="countdown-fill" class="countdown-fill"></div>
-                </div>
-                <div class="window-label mono" id="window-label">120s window</div>
-              </div>
-              <div class="elapsed">
-                <div class="timer-label">Last heartbeat</div>
-                <div class="elapsed-value"><span id="heartbeat-age">08</span><span class="elapsed-unit">s ago</span></div>
-              </div>
             </div>
 
             <div class="signal-relay" id="signal-relay" data-relay-stage="healthy">
@@ -168,6 +147,23 @@
               <p class="relay-explanation" id="relay-explanation" role="status">Lasna checks each heartbeat. The vault stays locked.</p>
             </div>
 
+            <div class="monitor-timers">
+              <div class="elapsed">
+                <div class="timer-label">Last heartbeat</div>
+                <div class="elapsed-value"><span id="heartbeat-age">08</span><span class="elapsed-unit">s ago</span></div>
+              </div>
+              <div class="breach-timer">
+                <div class="timer-top">
+                  <div class="timer-label">Time to breach</div>
+                  <span id="time-left" class="time-left mono">01:52</span>
+                </div>
+                <div class="countdown-track" id="countdown" role="progressbar" aria-label="Heartbeat window remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="112">
+                  <div id="countdown-fill" class="countdown-fill"></div>
+                </div>
+                <div class="window-label mono" id="window-label">120s window</div>
+              </div>
+            </div>
+
             <dl class="bond-details">
               <div><dt>Provider address</dt><dd id="bond-provider">Sample provider</dd></div>
               <div><dt>Customer address</dt><dd id="bond-customer">Sample customer</dd></div>
@@ -199,9 +195,9 @@
           <div><h2 id="stats-heading">Bond activity</h2><span>Sample data</span></div>
         </div>
         <dl class="stats-values">
-          <div><dt>Bonds active</dt><dd class="mono" id="active-count">1</dd></div>
-          <div><dt>Total bonded</dt><dd class="mono" id="total-bonded">0.25 <span>ETH</span></dd></div>
-          <div><dt>Breaches paid</dt><dd class="mono" id="paid-count">1</dd></div>
+          <div><dt>Bonds active</dt><dd class="mono" id="active-count">0</dd></div>
+          <div><dt>Total bonded</dt><dd class="mono" id="total-bonded">0 <span>ETH</span></dd></div>
+          <div><dt>Breaches paid</dt><dd class="mono" id="paid-count">0</dd></div>
         </dl>
       </div>
     </section>
@@ -325,6 +321,8 @@
           <h2>Contract addresses</h2>
           <dl id="contract-list"></dl>
         </div>
+      </div>
+      <div class="footer-bottom">
       </div>
     </div>
   </footer>
