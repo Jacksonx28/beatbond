@@ -1,0 +1,36 @@
+/* Font Awesome Free 6.7.2. See fonts/fontawesome-LICENSE.txt. */
+@font-face {
+  font-family: "Font Awesome Free";
+  src: url("./fonts/fa-solid-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+.fa-solid {
+  display: inline-block;
+  font: normal 900 1em/1 "Font Awesome Free";
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+.fa-solid::before { content: var(--fa-icon); }
+.fa-wallet { --fa-icon: "\f555"; }
+.fa-moon { --fa-icon: "\f186"; }
+.fa-sun { --fa-icon: "\f185"; }
+.fa-plus { --fa-icon: "\2b"; }
+.fa-receipt { --fa-icon: "\f543"; }
+.fa-lock { --fa-icon: "\f023"; }
+.fa-table-cells-large { --fa-icon: "\f009"; }
+.fa-pause { --fa-icon: "\f04c"; }
+.fa-rotate-right { --fa-icon: "\f2f9"; }
+.fa-chevron-down { --fa-icon: "\f078"; }
+.fa-right-left { --fa-icon: "\f362"; }
+.fa-xmark { --fa-icon: "\f00d"; }
+.fa-bars { --fa-icon: "\f0c9"; }
+.fa-tower-broadcast { --fa-icon: "\f519"; }
+.fa-flask-vial { --fa-icon: "\e4f3"; }
+.fa-satellite-dish { --fa-icon: "\f7c0"; }
+.fa-diagram-project { --fa-icon: "\f542"; }
+.fa-vault { --fa-icon: "\e2c5"; }
+.fa-house { --fa-icon: "\f015"; }
+.fa-circle-plus { --fa-icon: "\f055"; }
+.fa-gauge-high { --fa-icon: "\f625"; }
+.fa-play { --fa-icon: "\f04b"; }
