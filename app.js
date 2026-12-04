@@ -53,22 +53,24 @@ const ethProvider = () => window.ethereum ?? null;
 
 async function refreshLive() {
   if (!liveMode) return;
-  try {
-    const [bondsNow, beats, nowSeconds, receipts] = await Promise.all([
-      fetchLiveBonds(),
-      fetchLastBeats(),
-      latestBlockTime("baseSepolia"),
-      fetchLiveReceipts(),
-    ]);
-    liveBonds = bondsNow;
-    liveBeats = beats;
-    liveNowSeconds = nowSeconds;
-    liveReceiptsCache = receipts;
+  // Settle each read independently: one slow or throttled read (the log
+  // scans are the heavy ones) must not blank the bonds that did load.
+  const [bondsR, beatsR, nowR, receiptsR] = await Promise.allSettled([
+    fetchLiveBonds(),
+    fetchLastBeats(),
+    latestBlockTime("baseSepolia"),
+    fetchLiveReceipts(),
+  ]);
+  if (bondsR.status === "fulfilled") {
+    liveBonds = bondsR.value;
+    if (beatsR.status === "fulfilled") liveBeats = beatsR.value;
+    if (nowR.status === "fulfilled") liveNowSeconds = nowR.value;
+    if (receiptsR.status === "fulfilled") liveReceiptsCache = receiptsR.value;
     liveLoaded = true;
     liveError = null;
     syncBondPicker();
-  } catch (error) {
-    liveError = error;
+  } else if (!liveLoaded) {
+    liveError = bondsR.reason;
   }
 }
 
